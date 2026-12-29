@@ -74,8 +74,13 @@ class Oncharger:
             self._get_request(path="update", query=f"param=cb_config&value={config}")
 
     def set_eco_mode(self, enabled: bool) -> None:
-        """Set Oncharger eco mode, cloud only."""
-        self._get_request(path="update", query=f"param=eco&value={int(enabled)}")
+        """Set Oncharger eco mode."""
+        if self._ip_address:
+            self._get_request(
+                path="api", query=f"param=eco&value={str(enabled).lower()}"
+            )
+        else:
+            self._get_request(path="update", query=f"param=eco&value={int(enabled)}")
 
     @property
     def _api_url(self) -> ParseResult:

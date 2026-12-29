@@ -25,7 +25,7 @@ You can use "Combine the state of several sensors" helper for that.
 ### Turn eco mode on and off
 
 * Eco mode turns the charger's screen off while it's idle and saves about a quarter of its standby power
-* Works over the cloud connection only, on firmware 3 and newer
+* Works on firmware 3 and newer
 
 ### Use the UI to set up integration
 

@@ -67,15 +67,15 @@ async def async_setup_entry(
                 if (description := ENTITY_DESCRIPTIONS.get(ent))
             ]
         )
-    # The local command for eco mode isn't known
-    elif supports_eco_mode(coordinator.data):
+
+    if supports_eco_mode(coordinator.data):
         async_add_entities(
             [OnchargerEcoModeSwitch(hass, coordinator, entry, ECO_MODE_DESCRIPTION)]
         )
 
 
 def supports_eco_mode(data: dict[str, Any]) -> bool:
-    """Return if the charger has eco mode; the web panel offers it from firmware 3."""
+    """Return if the charger has eco mode; the cloud panel offers it from firmware 3."""
     major = str(data[CHARGER_CURRENT_VERSION_KEY]).split(".")[0]
     return CHARGER_ECO_MODE_KEY in data and major.isdigit() and int(major) >= 3
 
