@@ -104,20 +104,18 @@ class OnchargerSwitch(OnchargerEntity, SwitchEntity):
         """Run when entity about to be added."""
         await super().async_added_to_hass()
 
-        async def update_listener(_hass, _entry):
-            if self.available and self.is_on:
-                await self._async_phase_current_changed_update()
-
-        self._entry.async_on_unload(self._entry.add_update_listener(update_listener))
-        await update_listener(self.hass, self._entry)
-
         if not self.phase_current_entity_id:
             return
 
-        async_track_state_change_event(
-            self.hass,
-            self.phase_current_entity_id,
-            self._async_phase_current_changed_event,
+        if self.available and self.is_on:
+            await self._async_phase_current_changed_update()
+
+        self.async_on_remove(
+            async_track_state_change_event(
+                self.hass,
+                self.phase_current_entity_id,
+                self._async_phase_current_changed_event,
+            )
         )
 
     async def _async_phase_current_changed_update(self):
