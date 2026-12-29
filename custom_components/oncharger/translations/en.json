@@ -102,6 +102,9 @@
     "switch": {
       "boost": {
         "name": "Boost"
+      },
+      "eco_mode": {
+        "name": "Eco mode"
       }
     }
   }
