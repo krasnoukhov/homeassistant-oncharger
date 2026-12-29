@@ -114,6 +114,18 @@ class OnchargerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         await self.hass.async_add_executor_job(self._set_boost_config, *args)
         await self.async_request_refresh()
 
+    def _set_eco_mode(self, enabled: bool) -> None:
+        """Set Oncharger eco mode."""
+        try:
+            self._oncharger.set_eco_mode(enabled)
+        except Forbidden as forbidden_error:
+            raise InvalidAuth from forbidden_error
+
+    async def async_set_eco_mode(self, enabled: bool) -> None:
+        """Set Oncharger eco mode."""
+        await self.hass.async_add_executor_job(self._set_eco_mode, enabled)
+        await self.async_request_refresh()
+
 
 class InvalidAuth(HomeAssistantError):
     """Error to indicate there is invalid auth."""

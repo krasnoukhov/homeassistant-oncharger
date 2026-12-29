@@ -6,12 +6,14 @@ from __future__ import annotations
 
 import logging
 import math
+from typing import Any
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     ATTR_UNIT_OF_MEASUREMENT,
     STATE_UNKNOWN,
+    EntityCategory,
     UnitOfElectricCurrent,
 )
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant
@@ -22,7 +24,10 @@ from homeassistant.util.unit_conversion import ElectricCurrentConverter
 from .const import (
     CHARGER_BOOST_NATIVE_KEY,
     CHARGER_BOOST_TYPE_KEY,
+    CHARGER_CURRENT_VERSION_KEY,
+    CHARGER_ECO_MODE_KEY,
     CHARGER_MAX_CHARGING_CURRENT_KEY,
+    CHARGER_OCPP_ENABLED_KEY,
     DOMAIN,
     IP_ADDRESS,
     PHASE_CURRENT_ENTITY,
@@ -37,6 +42,12 @@ ENTITY_DESCRIPTIONS: dict[str, SwitchEntityDescription] = {
         key=CHARGER_BOOST_TYPE_KEY, translation_key="boost", icon="mdi:auto-mode"
     ),
 }
+ECO_MODE_DESCRIPTION = SwitchEntityDescription(
+    key=CHARGER_ECO_MODE_KEY,
+    translation_key="eco_mode",
+    icon="mdi:leaf",
+    entity_category=EntityCategory.CONFIG,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -56,6 +67,17 @@ async def async_setup_entry(
                 if (description := ENTITY_DESCRIPTIONS.get(ent))
             ]
         )
+    # The local command for eco mode isn't known
+    elif supports_eco_mode(coordinator.data):
+        async_add_entities(
+            [OnchargerEcoModeSwitch(hass, coordinator, entry, ECO_MODE_DESCRIPTION)]
+        )
+
+
+def supports_eco_mode(data: dict[str, Any]) -> bool:
+    """Return if the charger has eco mode; the web panel offers it from firmware 3."""
+    major = str(data[CHARGER_CURRENT_VERSION_KEY]).split(".")[0]
+    return CHARGER_ECO_MODE_KEY in data and major.isdigit() and int(major) >= 3
 
 
 class OnchargerSwitch(OnchargerEntity, SwitchEntity):
@@ -166,3 +188,27 @@ class OnchargerSwitch(OnchargerEntity, SwitchEntity):
         """Set the charging current."""
         _LOGGER.debug(f"Oncharger boost setting current: {value}")
         await self.coordinator.async_set_charging_current(value)
+
+
+class OnchargerEcoModeSwitch(OnchargerEntity, SwitchEntity):
+    """Representation of the Oncharger eco mode switch."""
+
+    @property
+    def available(self) -> bool:
+        """Return the availability; OCPP locks eco mode, as in the web panel."""
+        return super().available and not self.coordinator.data.get(
+            CHARGER_OCPP_ENABLED_KEY
+        )
+
+    @property
+    def is_on(self) -> bool:
+        """Return the status of the switch."""
+        return bool(self.coordinator.data[CHARGER_ECO_MODE_KEY])
+
+    async def async_turn_on(self) -> None:
+        """Turn eco mode on."""
+        await self.coordinator.async_set_eco_mode(True)
+
+    async def async_turn_off(self) -> None:
+        """Turn eco mode off."""
+        await self.coordinator.async_set_eco_mode(False)
