@@ -28,8 +28,6 @@ You can use "Combine the state of several sensors" helper for that.
 
 ## Installation
 
-### Via HACS
-
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=krasnoukhov&repository=homeassistant-oncharger&category=Integration)
 
 * Search for "Oncharger" on HACS tab in Home Assistant
@@ -37,7 +35,9 @@ You can use "Combine the state of several sensors" helper for that.
 * Follow the steps
 * Restart Home Assistant
 
-### Manual Installation (not recommended)
+## Development
 
-* Copy the entire `custom_components/oncharger/` directory to your server's `<config>/custom_components` directory
-* Restart Home Assistant
+```sh
+uv run ruff format
+uv run ruff check --fix
+```

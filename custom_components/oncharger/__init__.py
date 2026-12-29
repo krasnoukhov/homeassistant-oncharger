@@ -5,13 +5,13 @@ from __future__ import annotations
 import logging
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
-from homeassistant.const import Platform
 
-from .oncharger import Oncharger
-from .coordinator import InvalidAuth, OnchargerCoordinator
 from .const import DOMAIN
+from .coordinator import InvalidAuth, OnchargerCoordinator
+from .oncharger import Oncharger
 
 PLATFORMS = [Platform.SENSOR, Platform.NUMBER, Platform.LOCK, Platform.SWITCH]
 

@@ -5,8 +5,9 @@ The sensor component creates multipe sensors regarding Oncharger status.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import cast, Callable, Any
+from typing import Any, cast
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -17,11 +18,11 @@ from homeassistant.components.sensor import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     UnitOfElectricCurrent,
-    UnitOfTemperature,
-    UnitOfEnergy,
-    UnitOfTime,
     UnitOfElectricPotential,
+    UnitOfEnergy,
     UnitOfPower,
+    UnitOfTemperature,
+    UnitOfTime,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -32,14 +33,14 @@ from .const import (
     CHARGER_DEVICE_TEMPERATURE_KEY,
     CHARGER_SESSION_ELAPSED_KEY,
     CHARGER_SESSION_ENERGY_KEY,
-    CHARGER_STATE_KEY,
     CHARGER_STATE,
+    CHARGER_STATE_KEY,
     CHARGER_TOTAL_ENERGY_KEY,
     CHARGER_VOLTAGE_KEY,
-    ChargerState,
     DEVICE_TYPE,
     DOMAIN,
     THREE_PHASE,
+    ChargerState,
 )
 from .coordinator import OnchargerCoordinator
 from .entity import OnchargerEntity
