@@ -8,22 +8,22 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant import config_entries
-from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.components.sensor import SensorDeviceClass
-from homeassistant.core import HomeAssistant, callback
 from homeassistant.const import (
     ATTR_DEVICE_CLASS,
     ATTR_DOMAIN,
     Platform,
 )
-from homeassistant.helpers.selector import selector
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.data_entry_flow import AbortFlow
 import homeassistant.helpers.config_validation as cv
+from homeassistant.helpers.selector import selector
 
 from .const import (
     ATTR_ENTITY,
+    CHARGER_NAME_KEY,
     CLOUD,
     CONNECTION_TYPE,
-    CHARGER_NAME_KEY,
     DEVICE_NAME,
     DEVICE_TYPE,
     DOMAIN,
@@ -31,14 +31,14 @@ from .const import (
     LOCAL,
     PASSWORD,
     PHASE_CURRENT_ENTITY,
-    PHASE_MAX_LOAD_MIN,
     PHASE_MAX_LOAD,
+    PHASE_MAX_LOAD_MIN,
     SINGLE_PHASE,
     THREE_PHASE,
     USERNAME,
 )
-from .oncharger import Oncharger
 from .coordinator import InvalidAuth, OnchargerCoordinator
+from .oncharger import Oncharger
 
 _LOGGER = logging.getLogger(__name__)
 

@@ -3,17 +3,18 @@
 The switch component creates a switch entity."""
 
 from __future__ import annotations
+
 import logging
 import math
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
-    UnitOfElectricCurrent,
-    STATE_UNKNOWN,
     ATTR_UNIT_OF_MEASUREMENT,
+    STATE_UNKNOWN,
+    UnitOfElectricCurrent,
 )
-from homeassistant.core import HomeAssistant, Event, EventStateChangedData
+from homeassistant.core import Event, EventStateChangedData, HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util.unit_conversion import ElectricCurrentConverter
@@ -25,8 +26,8 @@ from .const import (
     DOMAIN,
     IP_ADDRESS,
     PHASE_CURRENT_ENTITY,
-    PHASE_MAX_LOAD_MIN,
     PHASE_MAX_LOAD,
+    PHASE_MAX_LOAD_MIN,
 )
 from .coordinator import OnchargerCoordinator
 from .entity import OnchargerEntity
