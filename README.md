@@ -34,3 +34,10 @@ You can use "Combine the state of several sensors" helper for that.
 * Click on three dots and use the "Download" option
 * Follow the steps
 * Restart Home Assistant
+
+## Development
+
+```sh
+uv run ruff format
+uv run ruff check --fix
+```
